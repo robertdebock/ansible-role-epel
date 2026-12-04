@@ -15,9 +15,9 @@ epel_next_url: "https://dl.fedoraproject.org/pub/epel/epel-next-release-latest-{
 epel_gpg_key: "https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-{{ epel_version }}"
 
 # Whether to install the new `epel-next` repository. This is only installed by default
-# on CentOS Stream, as per https://docs.fedoraproject.org/en-US/epel/#_quickstart.
+# on CentOS Stream before version 10, as per https://docs.fedoraproject.org/en-US/epel/#_quickstart.
 _epel_next:
   default: false
-  Stream: true
+  Stream: "{{ ansible_facts['distribution_major_version'] | int < 10 }}"
 
 epel_next: "{{ _epel_next[ansible_facts['distribution_release']] | default(_epel_next['default']) }}"
