@@ -12,6 +12,16 @@
       ansible.builtin.rpm_key:
         key: "{{ epel_gpg_key }}"
         state: present
+      when:
+        - ansible_facts['distribution_major_version'] | int < 10
+
+    # EL 10 signs with an OpenPGP v6 key, which the gpg based rpm_key module cannot import.
+    - name: Install epel gpg key (EL 10)  # noqa command-instead-of-module
+      ansible.builtin.command:
+        cmd: "rpm --import {{ epel_gpg_key }}"
+      changed_when: false
+      when:
+        - ansible_facts['distribution_major_version'] | int >= 10
 
     - name: Install epel-release
       ansible.builtin.package:
