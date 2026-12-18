@@ -38,6 +38,8 @@ jobs:
             tag: "10"
           - image: "enterpriselinux"
             tag: "9"
+          - image: "archlinux"
+            tag: "latest"
     steps:
       - name: checkout
         uses: actions/checkout@v5

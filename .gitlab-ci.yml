@@ -26,6 +26,8 @@ molecule:
         tag: "10"
       - image: "enterpriselinux"
         tag: "9"
+      - image: "archlinux"
+        tag: "latest"
 
 galaxy:
   image: python:3.13
